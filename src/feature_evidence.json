@@ -1,0 +1,66 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-and-register-a-progressive-web-app-pwa-configuration-for-syler-so-it-can-be-installed-on-windows-via-supported-browsers-e-g-edge-chrome-including-a-web-app-manifest-installability-metadata-and-a-service-worker-for-basic-offline-shell-caching",
+      "featureTitle": "Create and register a Progressive Web App (PWA) configuration for SYLER so it can be installed on Windows via supported browsers (e.g., Edge/Chrome), including a web app manifest, installability metadata, and a service worker for basic offline shell caching.",
+      "files": [
+        "frontend/index.html",
+        "frontend/public/manifest.webmanifest",
+        "frontend/public/offline.html",
+        "frontend/public/sw.js"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-the-uploaded-syler-icon-as-the-pwa-icon-set-multiple-sizes-and-configure-the-manifest-html-metadata-favicon-app-icons-to-use-these-static-assets",
+      "featureTitle": "Add the uploaded SYLER icon as the PWA icon set (multiple sizes) and configure the manifest + HTML metadata (favicon/app icons) to use these static assets.",
+      "files": [
+        "frontend/index.html",
+        "frontend/public/manifest.webmanifest"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-clear-in-app-instructions-english-explaining-how-to-install-syler-on-windows-from-the-browser-edge-chrome-including-where-to-find-the-install-option-and-what-to-expect-after-installation",
+      "featureTitle": "Add clear in-app instructions (English) explaining how to install SYLER on Windows from the browser (Edge/Chrome), including where to find the Install option and what to expect after installation.",
+      "files": [
+        "frontend/src/App.tsx"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-8"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

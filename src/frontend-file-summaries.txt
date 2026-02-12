@@ -1,0 +1,16 @@
+{
+  "frontend/src/index.css": "Global styles with pastel sky-blue OKLCH color theme for light and dark modes, custom scrollbar styling, and responsive design utilities for Windows 10 and Android compatibility.",
+  "frontend/src/App.tsx": "Main application component with header (including SYLER icon and install dialog), tabbed navigation, safety notice, footer, and detailed Windows PWA installation instructions.",
+  "frontend/src/components/NoticeSafety.tsx": "Alert component displaying a clear message that SYLER cannot control Windows or Android devices and operates only within the browser.",
+  "frontend/src/components/chat/ChatPanel.tsx": "Chat interface with scrollable message history, user/assistant message bubbles, textarea input with Enter-to-send functionality, and loading states.",
+  "frontend/src/components/image/ImageGeneratorPanel.tsx": "Image generation interface with prompt input, safety checking, local image generation, preview display, and download functionality.",
+  "frontend/src/hooks/useChatSession.ts": "Custom hook managing chat state, localStorage persistence, message sending with simulated assistant responses, and backend integration for conversation history.",
+  "frontend/src/hooks/useQueries.ts": "React Query hooks for backend operations including fetching conversation history and recording messages with proper cache invalidation.",
+  "frontend/src/lib/safety/imagePromptSafety.ts": "Client-side prompt safety validation with keyword and pattern matching to block unsafe content and enforce safety guidelines.",
+  "frontend/src/lib/imageGeneration/localImageGenerator.ts": "Local deterministic image generator using HTML5 Canvas to create abstract artwork based on prompt text without external API dependencies.",
+  "frontend/index.html": "HTML entry point with PWA manifest reference, theme-color meta tag, favicon, and apple-touch-icon for installability.",
+  "frontend/public/manifest.webmanifest": "PWA manifest defining SYLER app metadata, display mode (standalone), theme colors, and icon references for Windows installation.",
+  "frontend/public/sw.js": "Service worker providing basic app-shell caching with cache-first strategy and offline fallback page for navigation requests.",
+  "frontend/public/offline.html": "Standalone offline fallback page with SYLER branding explaining the app requires internet connection.",
+  "frontend/src/main.tsx": "Application entry point with React root rendering, providers, and service worker registration for PWA functionality."
+}

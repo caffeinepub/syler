@@ -1,0 +1,94 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Windows-installable PWA packaging for SYLER (manifest, service worker, icons, and install instructions)",
+  "requirements": [
+    {
+      "id": "REQ-6",
+      "summary": "Add PWA manifest + installability metadata and register a service worker that provides basic offline app-shell caching with a friendly offline fallback.",
+      "acceptanceCriteria": [
+        "The app includes a valid web app manifest referenced from the HTML entry point.",
+        "The app includes a service worker that is registered by the frontend and provides basic offline support for the app shell (app loads a friendly offline fallback when offline after first visit).",
+        "In Edge/Chrome on Windows, the browser shows an install option (Install app) and the installed app launches in a standalone window.",
+        "The PWA uses stable, widely supported browser features suitable for Windows 10 (version 1709)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/manifest.webmanifest",
+          "operation": "create",
+          "description": "Create the PWA manifest for SYLER including required fields for installability on Windows (name/short_name, start_url, display=standalone, theme/background colors, and icon declarations)."
+        },
+        {
+          "path": "frontend/public/sw.js",
+          "operation": "create",
+          "description": "Create a service worker that performs basic app-shell caching (cache-first for core static files) and serves a friendly offline fallback for navigation requests when offline after a prior visit."
+        },
+        {
+          "path": "frontend/public/offline.html",
+          "operation": "create",
+          "description": "Add a simple offline fallback page explaining the user is offline and to reconnect to continue using SYLER."
+        },
+        {
+          "path": "frontend/index.html",
+          "operation": "modify",
+          "description": "Reference the web app manifest and add installability metadata (e.g., theme-color) so Edge/Chrome can detect the PWA and offer installation on Windows."
+        },
+        {
+          "path": "frontend/src/main.tsx",
+          "operation": "modify",
+          "description": "Register the service worker on supported browsers (using navigator.serviceWorker) and ensure registration runs after app boot without breaking non-supporting browsers."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Add the uploaded SYLER icon as static PWA icons (multiple sizes) and wire favicon/app icon metadata to those assets.",
+      "acceptanceCriteria": [
+        "The app serves a favicon and PWA icons from static assets (not generated at runtime and not routed through the backend).",
+        "The manifest references at least 192x192 and 512x512 icons and they display correctly in the Windows-installed app and browser install prompt."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/assets/generated/syler-icon.dim_512x512.png",
+          "operation": "create",
+          "description": "Add the generated 512x512 square app icon as a static public asset (used by the PWA manifest and install prompt)."
+        },
+        {
+          "path": "frontend/public/assets/generated/syler-icon.dim_192x192.png",
+          "operation": "create",
+          "description": "Add the generated 192x192 PWA icon as a static public asset (used by the PWA manifest and install prompt)."
+        },
+        {
+          "path": "frontend/public/assets/generated/syler-favicon.dim_48x48.png",
+          "operation": "create",
+          "description": "Add the generated 48x48 favicon as a static public asset (used by HTML metadata)."
+        },
+        {
+          "path": "frontend/public/manifest.webmanifest",
+          "operation": "modify",
+          "description": "Update the manifest icon set to reference the static assets at frontend/public/assets/generated/syler-icon.dim_192x192.png and frontend/public/assets/generated/syler-icon.dim_512x512.png with correct sizes and types."
+        },
+        {
+          "path": "frontend/index.html",
+          "operation": "modify",
+          "description": "Add/adjust favicon and app icon metadata to reference frontend/public/assets/generated/syler-favicon.dim_48x48.png (and optionally an apple-touch-icon pointing at the 192/512 asset) while keeping all icons served as static frontend assets."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Add clear in-app Windows installation instructions for installing SYLER from Edge/Chrome without claiming an EXE/MSI installer.",
+      "acceptanceCriteria": [
+        "The UI includes a visible section (e.g., in header/footer/help area) with step-by-step Windows installation instructions for Edge/Chrome.",
+        "The instructions do not claim SYLER provides a Windows EXE installer and do not imply device/system control."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add a visible footer (or header-adjacent) section with step-by-step English instructions for installing the PWA on Windows using Edge/Chrome, explicitly clarifying there is no EXE/MSI and that installation uses the browser’s Install option."
+        }
+      ]
+    }
+  ]
+}

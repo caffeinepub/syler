@@ -1,0 +1,92 @@
+{
+  "kind": "build_request",
+  "title": "Add Windows-installable PWA packaging for SYLER using the uploaded app icon",
+  "priority": "high",
+  "requirements": [
+    {
+      "id": "REQ-6",
+      "text": "Create and register a Progressive Web App (PWA) configuration for SYLER so it can be installed on Windows via supported browsers (e.g., Edge/Chrome), including a web app manifest, installability metadata, and a service worker for basic offline shell caching.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "OK GIVE THE INSTALLATION FILE",
+          "NOW FOR WINDOWS",
+          "NOW PLEASEEE"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The app includes a valid web app manifest referenced from the HTML entry point.",
+        "The app includes a service worker that is registered by the frontend and provides basic offline support for the app shell (app loads a friendly offline fallback when offline after first visit).",
+        "In Edge/Chrome on Windows, the browser shows an install option (Install app) and the installed app launches in a standalone window.",
+        "The PWA uses stable, widely supported browser features suitable for Windows 10 (version 1709)."
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Add the uploaded SYLER icon as the PWA icon set (multiple sizes) and configure the manifest + HTML metadata (favicon/app icons) to use these static assets.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "here is also the icon for this app."
+        ]
+      },
+      "acceptanceCriteria": [
+        "The app serves a favicon and PWA icons from static assets (not generated at runtime and not routed through the backend).",
+        "The manifest references at least 192x192 and 512x512 icons and they display correctly in the Windows-installed app and browser install prompt."
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Add clear in-app instructions (English) explaining how to install SYLER on Windows from the browser (Edge/Chrome), including where to find the Install option and what to expect after installation.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "OK GIVE THE INSTALLATION FILE",
+          "NOW FOR WINDOWS"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The UI includes a visible section (e.g., in header/footer/help area) with step-by-step Windows installation instructions for Edge/Chrome.",
+        "The instructions do not claim SYLER provides a Windows EXE installer and do not imply device/system control."
+      ]
+    }
+  ],
+  "constraints": [
+    "Backend must remain a single Motoko actor; do not introduce additional backend services.",
+    "Do not edit files under frontend/src/components/ui or any paths listed as frontend immutablePaths (compose them instead).",
+    "Use English for any user-facing text.",
+    "Do not route static PWA icons through the backend; serve them as static frontend assets."
+  ],
+  "nonGoals": [
+    "Creating a Windows .exe/.msi installer.",
+    "Creating an Android APK.",
+    "Adding third-party authentication (only Internet Identity is supported)."
+  ],
+  "imageRequirements": {
+    "required": [
+      "Square app icon derived from the uploaded image (syler-icon.dim_512x512.png)",
+      "PWA icon derived from the uploaded image (syler-icon.dim_192x192.png)",
+      "Favicon derived from the uploaded image (syler-favicon.dim_48x48.png)"
+    ],
+    "edits": []
+  },
+  "userProfileUpdate": {
+    "goalsToAdd": [],
+    "goalsToRemove": [],
+    "preferencesToAdd": [],
+    "preferencesToRemove": [],
+    "miscToAdd": [],
+    "miscToRemove": [],
+    "fieldsToSet": {},
+    "fieldsToDelete": []
+  }
+}
